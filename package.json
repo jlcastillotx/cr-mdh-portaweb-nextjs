@@ -1,0 +1,13 @@
+{
+  "name": "cr-mdh-portal-nextjs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Placeholder del sitio Next.js del Portal Gobierno Nacional. Valida el pipeline y la infraestructura; se reemplaza por la app Next.js real.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

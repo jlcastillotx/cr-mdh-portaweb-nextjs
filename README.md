@@ -4,8 +4,18 @@ Frontend Next.js del Portal Gobierno Nacional. Lo construye y despliega su propi
 (`portalweb-<entorno>-nextjs`) con `FROM` de la imagen base `base-node` de `cr-mdh-container-images`.
 El backend Drupal vive en `cr-mdh-portaweb-drupal`, con su propio pipeline.
 
-> **Estado actual: placeholder.** Aplicación mínima para validar el pipeline, los ALB y la conectividad con Drupal en
-> dev. Se reemplaza por el código real conservando el contrato de abajo.
+Next.js 16 (App Router, salida *standalone*) con React 19. Una sola imagen sirve los tres sitios según `APP_ROLE`:
+
+| APP_ROLE | Qué muestra | Drupal (DRUPAL_BASE_URL) |
+|---|---|---|
+| `public` | Portada pública con la estructura de hacienda.go.cr: aviso, menú, banner, trámites y servicios, noticias, "Más detalle" y pie de contacto. Detalle de cada página o noticia en `/node/<nid>` | ALB interno :8080 (solo GET) |
+| `editor` | Base del panel editorial: acciones (deshabilitadas hasta Entra ID) y contenido reciente | :8081 |
+| `private` | Página base de la zona privada (Gestor de Identidades pendiente) | :8082 |
+
+Todo el contenido viene de Drupal por JSON:API con `fetch` sin cache (`lib/drupal.js`): página "Inicio" (banner y aviso),
+páginas promovidas (trámites), artículos (noticias) y menús `main` y `footer` (módulo `jsonapi_menu_items`). Si Drupal no
+responde, la página se muestra igual con un aviso. Identidad visual aproximada en `app/globals.css` (ajustar a la guía de
+marca oficial).
 
 | Imagen ECR | Servicios ECS | Puerto | Salud (target group) |
 |---|---|---|---|

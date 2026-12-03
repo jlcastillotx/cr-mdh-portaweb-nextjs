@@ -1,0 +1,102 @@
+/* Identidad aproximada del portal del Ministerio de Hacienda: azul institucional y acentos rojos.
+   Ajustar a la guía de marca oficial cuando el cliente la entregue. */
+:root {
+  --azul: #0b2e59;
+  --azul-medio: #144a8a;
+  --azul-claro: #e8eef6;
+  --rojo: #c8102e;
+  --texto: #1f2933;
+  --texto-suave: #52606d;
+  --fondo: #ffffff;
+  --fondo-gris: #f4f6f9;
+  --borde: #d5dde7;
+  --radio: 6px;
+  --ancho: 1180px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+  line-height: 1.5;
+}
+a { color: var(--azul-medio); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--rojo); outline-offset: 2px; }
+h1, h2 { color: var(--azul); line-height: 1.2; }
+h2 { font-size: 1.5rem; margin: 0 0 1.25rem; padding-bottom: .5rem; border-bottom: 3px solid var(--rojo); display: inline-block; }
+
+.contenedor { width: 100%; max-width: var(--ancho); margin: 0 auto; padding: 0 16px; }
+
+.saltar { position: absolute; left: -9999px; top: 0; background: var(--azul); color: #fff; padding: .5rem 1rem; z-index: 10; }
+.saltar:focus { left: 1rem; }
+
+.aviso { background: var(--rojo); color: #fff; text-align: center; font-size: .9rem; padding: .45rem 16px; }
+
+.encabezado { background: var(--fondo); border-bottom: 1px solid var(--borde); }
+.encabezado__fila { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1rem; padding-bottom: 1rem; }
+.marca { display: flex; align-items: center; gap: .8rem; text-decoration: none; color: var(--azul); }
+.marca__escudo { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--azul); color: #fff; font-weight: 700; letter-spacing: .5px; border: 3px solid var(--rojo); }
+.marca__nombre { display: block; font-size: 1.35rem; font-weight: 700; }
+.marca__pais { display: block; font-size: .85rem; color: var(--texto-suave); }
+.etiqueta { background: var(--azul-claro); color: var(--azul); font-weight: 600; font-size: .85rem; padding: .3rem .7rem; border-radius: 999px; }
+
+.navegacion { background: var(--azul); }
+.navegacion__lista { list-style: none; display: flex; flex-wrap: wrap; gap: 0; margin: 0 auto; }
+.navegacion__lista a { display: block; color: #fff; text-decoration: none; padding: .8rem 1rem; font-weight: 600; font-size: .95rem; }
+.navegacion__lista a:hover { background: var(--azul-medio); }
+
+.banner { background: linear-gradient(120deg, var(--azul) 0%, var(--azul-medio) 70%); color: #fff; padding: 3rem 0; }
+.banner h1 { color: #fff; font-size: clamp(1.7rem, 4vw, 2.6rem); margin: 0 0 .6rem; }
+.banner p { font-size: 1.1rem; max-width: 640px; margin: 0; opacity: .95; }
+
+.seccion { padding: 2.5rem 0; }
+.seccion--clara { background: var(--fondo-gris); }
+
+.mosaico { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.tarjeta, .accion {
+  display: flex; flex-direction: column; gap: .35rem; height: 100%; padding: 1.1rem 1.2rem;
+  background: var(--fondo); border: 1px solid var(--borde); border-top: 4px solid var(--azul-medio);
+  border-radius: var(--radio); text-decoration: none; color: var(--texto); text-align: left; font: inherit;
+}
+a.tarjeta:hover { border-top-color: var(--rojo); box-shadow: 0 4px 14px rgba(11, 46, 89, .12); }
+.tarjeta__titulo { font-weight: 700; color: var(--azul); }
+.tarjeta__texto { font-size: .92rem; color: var(--texto-suave); }
+
+.noticias { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.noticia { background: var(--fondo); border-left: 4px solid var(--rojo); padding: .9rem 1.1rem; border-radius: 0 var(--radio) var(--radio) 0; }
+.noticia time { display: block; font-size: .85rem; color: var(--texto-suave); }
+.noticia a { font-weight: 700; text-decoration: none; color: var(--azul); text-transform: uppercase; font-size: .95rem; }
+.noticia a:hover { text-decoration: underline; }
+
+.detalle { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.detalle a { display: block; padding: .6rem 0; border-bottom: 1px solid var(--borde); text-decoration: none; font-weight: 600; }
+
+.alerta { background: #fff4e5; border: 1px solid #f0b46b; padding: .8rem 1rem; border-radius: var(--radio); margin-top: 1.5rem; }
+.nota { color: var(--texto-suave); font-size: .9rem; }
+
+.pie { background: var(--azul); color: #fff; padding: 1.6rem 0; margin-top: 2rem; font-size: .92rem; }
+.pie__contacto { margin: 0 0 .4rem; }
+.pie__nota { margin: 0; opacity: .75; font-size: .85rem; }
+
+.articulo { padding-top: 2rem; padding-bottom: 2rem; max-width: 860px; }
+.articulo time { color: var(--texto-suave); }
+.articulo__cuerpo { margin-top: 1.2rem; }
+.miga { font-size: .9rem; color: var(--texto-suave); }
+
+.panel { padding-top: 2rem; padding-bottom: 2rem; }
+.panel__intro { max-width: 760px; color: var(--texto-suave); }
+.acciones { list-style: none; padding: 0; margin: 1.5rem 0 .5rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.accion { cursor: not-allowed; opacity: .75; width: 100%; }
+.tabla-envoltura { overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.tabla th, .tabla td { text-align: left; padding: .6rem .7rem; border-bottom: 1px solid var(--borde); }
+.tabla th { background: var(--azul-claro); color: var(--azul); }
+
+@media (max-width: 640px) {
+  .encabezado__fila { flex-wrap: wrap; }
+  .navegacion__lista a { padding: .6rem .75rem; }
+  .banner { padding: 2rem 0; }
+}

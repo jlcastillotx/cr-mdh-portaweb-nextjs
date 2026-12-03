@@ -3,18 +3,21 @@ import { Encabezado, Pie } from './Marco.js';
 
 const enlaceNodo = (t) => (t.nid ? `/node/${t.nid}` : '#');
 
-export default async function Portada() {
+export default async function Portada({ usuario = null }) {
   const d = await datosPortada();
   const aviso = d.inicio?.cuerpo ? d.inicio.cuerpo.replace(/<[^>]+>/g, '').trim() : '';
 
   return (
     <>
-      <Encabezado menu={d.menu} aviso={aviso} />
+      <Encabezado menu={d.menu} aviso={aviso} usuario={usuario} />
       <main id="contenido">
         <section className="banner" aria-labelledby="banner-titulo">
           <div className="contenedor">
             <h1 id="banner-titulo">{d.inicio?.titulo && d.inicio.titulo !== 'Inicio' ? d.inicio.titulo : 'Ministerio de Hacienda'}</h1>
             <p>{d.inicio?.resumen || 'Trámites, servicios e información fiscal de Costa Rica.'}</p>
+            {usuario && d.inicio?.nid ? (
+              <a className="boton boton--claro" href={`/editar/${d.inicio.nid}`}>Editar encabezado y aviso</a>
+            ) : null}
           </div>
         </section>
 

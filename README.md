@@ -9,7 +9,7 @@ Next.js 16 (App Router, salida *standalone*) con React 19. Una sola imagen sirve
 | APP_ROLE | Qué muestra | Drupal (DRUPAL_BASE_URL) |
 |---|---|---|
 | `public` | Portada pública con la estructura de hacienda.go.cr: aviso, menú, banner, trámites y servicios, noticias, "Más detalle" y pie de contacto. Detalle de cada página o noticia en `/node/<nid>` | ALB interno :8080 (solo GET) |
-| `editor` | Base del panel editorial: acciones (deshabilitadas hasta Entra ID) y contenido reciente | :8081 |
+| `editor` | Portal de editores: inicio de sesión (OIDC: Entra ID, luego Gestor de Identidad; modo `desarrollo` solo en dev), el mismo sitio navegable en modo edición, edición de páginas como borrador, flujo Borrador → En revisión → Publicado (`/flujo`) y purga de la CDN al publicar | :8081 + API `portal_editorial` |
 | `private` | Página base de la zona privada (Gestor de Identidades pendiente) | :8082 |
 
 Todo el contenido viene de Drupal por JSON:API con `fetch` sin cache (`lib/drupal.js`): página "Inicio" (banner y aviso),
@@ -20,6 +20,12 @@ marca oficial).
 | Imagen ECR | Servicios ECS | Puerto | Salud (target group) |
 |---|---|---|---|
 | `nextjs-app` | `nextjs-public`, `nextjs-editor`, `nextjs-private` (misma imagen, rol en `APP_ROLE`) | 3000 | `GET /api/health` → 200 |
+
+## Cache y publicación
+
+La CDN (CloudFront en dev, Akamai en qa/prod) es la única cache: guarda cada página pública la primera vez que se
+pide y la conserva hasta que el portal de editores publica un cambio y purga esas URL (`lib/purga.js`: la página y la
+portada). Next.js no guarda nada (`fetch` sin cache).
 
 ## Contrato con la infraestructura (no romper)
 

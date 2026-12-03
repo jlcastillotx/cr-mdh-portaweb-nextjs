@@ -15,11 +15,30 @@ const MENU_RESPALDO = [
   { titulo: 'Contacto', url: '/#contacto' },
 ];
 
-export function Encabezado({ menu, aviso, etiqueta }) {
+/** Barra del portal de editores: quién está en sesión y accesos del flujo. */
+export function BarraEditor({ usuario }) {
+  if (!usuario) return null;
+  return (
+    <div className="barra-editor" role="region" aria-label="Modo edición">
+      <div className="contenedor barra-editor__fila">
+        <span><strong>Modo edición</strong> · navegue el sitio y use «Editar» en cada página</span>
+        <span className="barra-editor__acciones">
+          <a href="/flujo">Flujo de aprobación</a>
+          <span aria-hidden="true">·</span>
+          <span>{usuario.nombre} ({usuario.correo})</span>
+          <a href="/auth/salir">Salir</a>
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export function Encabezado({ menu, aviso, etiqueta, usuario }) {
   const enlaces = menu?.length ? menu : MENU_RESPALDO;
   return (
     <>
       <a className="saltar" href="#contenido">Saltar al contenido</a>
+      <BarraEditor usuario={usuario} />
       {aviso ? <div className="aviso" role="note">{aviso}</div> : null}
       <header className="encabezado">
         <div className="contenedor encabezado__fila">

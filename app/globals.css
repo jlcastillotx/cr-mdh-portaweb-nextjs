@@ -100,3 +100,31 @@ a.tarjeta:hover { border-top-color: var(--rojo); box-shadow: 0 4px 14px rgba(11,
   .navegacion__lista a { padding: .6rem .75rem; }
   .banner { padding: 2rem 0; }
 }
+
+/* Portal de editores */
+.barra-editor { background: #1f2933; color: #fff; font-size: .88rem; }
+.barra-editor__fila { display: flex; flex-wrap: wrap; gap: .5rem 1rem; justify-content: space-between; padding-top: .45rem; padding-bottom: .45rem; }
+.barra-editor a { color: #ffd166; }
+.barra-editor__acciones { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.boton { display: inline-block; background: var(--azul); color: #fff; border: 0; border-radius: var(--radio); padding: .6rem 1.1rem; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.boton:hover { background: var(--azul-medio); }
+.boton--secundario { background: #fff; color: var(--azul); border: 1px solid var(--azul); }
+.boton--claro { margin-top: 1.2rem; background: #fff; color: var(--azul); }
+.formulario { display: grid; gap: 1rem; max-width: 520px; margin-top: 1rem; }
+.formulario--ancho { max-width: 900px; }
+.formulario label, .flujo__comentario { display: grid; gap: .35rem; font-weight: 600; color: var(--azul); }
+.formulario input, .formulario textarea, .flujo__comentario input { font: inherit; font-weight: 400; color: var(--texto); padding: .6rem .7rem; border: 1px solid var(--borde); border-radius: var(--radio); }
+.formulario textarea { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9rem; }
+.flujo { border: 1px solid var(--borde); border-left: 5px solid var(--azul-medio); border-radius: var(--radio); padding: 1rem 1.2rem; margin: 1rem 0 1.5rem; background: var(--fondo-gris); }
+.flujo__cabecera { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
+.flujo__titulo { border: 0; margin: 0; padding: 0; font-size: 1.1rem; }
+.flujo__acciones { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin-top: 1rem; }
+.flujo__comentario { flex: 1 1 260px; }
+.flujo__botones { display: flex; flex-wrap: wrap; gap: .6rem; }
+.flujo__historial { margin-top: 1rem; font-size: .9rem; }
+.flujo__historial ol { padding-left: 1.2rem; }
+.estado { padding: .15rem .6rem; border-radius: 999px; font-size: .9rem; background: var(--azul-claro); }
+.estado--draft { background: #fff4e5; color: #8a5300; }
+.estado--review { background: #e8f0fe; color: #1a4fa0; }
+.estado--published { background: #e6f4ea; color: #1e6b34; }
+.exito { background: #e6f4ea; border: 1px solid #9ccfa9; padding: .7rem 1rem; border-radius: var(--radio); }

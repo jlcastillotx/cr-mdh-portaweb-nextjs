@@ -4,13 +4,12 @@ Frontend Next.js del Portal Gobierno Nacional. Lo construye y despliega su propi
 (`portalweb-<entorno>-nextjs`) con `FROM` de la imagen base `base-node` de `cr-mdh-container-images`.
 El backend Drupal vive en `cr-mdh-portaweb-drupal`, con su propio pipeline.
 
-Next.js 16 (App Router, salida *standalone*) con React 19. Una sola imagen sirve los tres sitios según `APP_ROLE`:
+Next.js 16 (App Router, salida *standalone*) con React 19. Una sola imagen sirve los dos sitios según `APP_ROLE`:
 
 | APP_ROLE | Qué muestra | Drupal (DRUPAL_BASE_URL) |
 |---|---|---|
 | `public` | Portada pública con la estructura de hacienda.go.cr: aviso, menú, banner, trámites y servicios, noticias, "Más detalle" y pie de contacto. Detalle de cada página o noticia en `/node/<nid>` | ALB interno :8080 (solo GET) |
 | `editor` | Portal de editores: inicio de sesión (OIDC: Entra ID, luego Gestor de Identidad; modo `desarrollo` solo en dev), el mismo sitio navegable en modo edición, edición de páginas como borrador, flujo Borrador → En revisión → Publicado (`/flujo`) y purga de la CDN al publicar | :8081 + API `portal_editorial` |
-| `private` | Página base de la zona privada (Gestor de Identidades pendiente) | :8082 |
 
 Todo el contenido viene de Drupal por JSON:API con `fetch` sin cache (`lib/drupal.js`): página "Inicio" (banner y aviso),
 páginas promovidas (trámites), artículos (noticias) y menús `main` y `footer` (módulo `jsonapi_menu_items`). Si Drupal no
@@ -19,7 +18,7 @@ marca oficial).
 
 | Imagen ECR | Servicios ECS | Puerto | Salud (target group) |
 |---|---|---|---|
-| `nextjs-app` | `nextjs-public`, `nextjs-editor`, `nextjs-private` (misma imagen, rol en `APP_ROLE`) | 3000 | `GET /api/health` → 200 |
+| `nextjs-app` | `nextjs-public`, `nextjs-editor` (misma imagen, rol en `APP_ROLE`) | 3000 | `GET /api/health` → 200 |
 
 ## Cache y publicación
 
@@ -34,8 +33,8 @@ portada). Next.js no guarda nada (`fetch` sin cache).
 - Necesita `package.json` y `package-lock.json` (el pipeline ejecuta `npm ci`). Corre `lint`, `test` y `test:a11y`
   solo si existen esos scripts; si fallan, no se construye la imagen.
 - El escaneo de ECR bloquea imágenes con hallazgos `CRITICAL`.
-- Variables: `APP_ROLE` (`public`, `editor`, `private`), `DRUPAL_BASE_URL` (ALB interno :8080 solo lectura,
-  :8081 editor, :8082 privado), `PORT`, y como secretos `DRUPAL_*_TOKEN` y `OIDC_CLIENT_SECRET`.
+- Variables: `APP_ROLE` (`public`, `editor`), `DRUPAL_BASE_URL` (ALB interno :8080 solo lectura, :8081 editor), `PORT`;
+  el editor recibe además `DRUPAL_WRITE_TOKEN`, `SESION_SECRETO`, `OIDC_*` y `PURGA_*`.
 - Sin secretos en el repositorio: todo llega desde Secrets Manager.
 
 ## Origen del código

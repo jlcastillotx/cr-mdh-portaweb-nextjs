@@ -1,5 +1,5 @@
-// Guardián del portal de editores: sin sesión válida, todo lleva a /login. En los sitios público y privado no
-// hace nada (la misma imagen sirve los tres; APP_ROLE decide).
+// Guardián del portal de editores: sin sesión válida, todo lleva a /login. En el sitio público no
+// hace nada (la misma imagen sirve los dos; APP_ROLE decide).
 import { NextResponse } from 'next/server';
 import { abrir, COOKIE_SESION } from './lib/sesion.js';
 

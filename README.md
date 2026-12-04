@@ -26,6 +26,13 @@ La CDN (CloudFront en dev, Akamai en qa/prod) es la única cache: guarda cada p�
 pide y la conserva hasta que el portal de editores publica un cambio y purga esas URL (`lib/purga.js`: la página y la
 portada). Next.js no guarda nada (`fetch` sin cache).
 
+## Webchat de Amazon Connect (QnA)
+
+El sitio público incrusta el widget de webchat de Amazon Connect (cuenta de Connect del cliente, donde vive la base de
+conocimiento del QnA). Se activa solo si el IaC entrega `CONNECT_WIDGET_SCRIPT_URL` (https), `CONNECT_WIDGET_ID` y
+`CONNECT_SNIPPET_ID`; nunca aparece en el portal de editores (`lib/webchat.js`, `app/_componentes/WebchatConnect.js`).
+El dominio del sitio debe estar autorizado en el widget dentro de Connect.
+
 ## Contrato con la infraestructura (no romper)
 
 - La raíz del repositorio es el contexto de construcción (`nextjs_context = "."` en el IaC).

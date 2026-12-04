@@ -1,3 +1,4 @@
+import WebchatConnect from './WebchatConnect.js';
 // Encabezado y pie comunes del sitio público (estructura de la portada de hacienda.go.cr).
 
 export const CONTACTO = [
@@ -67,6 +68,8 @@ export function Encabezado({ menu, aviso, etiqueta, usuario }) {
 
 export function Pie() {
   return (
+    <>
+    <WebchatConnect />
     <footer className="pie" id="contacto">
       <div className="contenedor">
         <p className="pie__contacto">
@@ -80,5 +83,6 @@ export function Pie() {
         <p className="pie__nota">Sitio en desarrollo · Contenido administrado en Drupal</p>
       </div>
     </footer>
+    </>
   );
 }

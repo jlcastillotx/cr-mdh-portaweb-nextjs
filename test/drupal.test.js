@@ -46,3 +46,19 @@ test('aMenu ordena por peso, omite deshabilitados y subniveles', () => {
   });
   assert.deepEqual(menu.map((m) => m.titulo), ['A', 'B']);
 });
+
+import { configuracionWebchat, fragmentoWebchat } from '../lib/webchat.js';
+
+test('webchat de Connect: sin variables o con valores inseguros no se muestra', () => {
+  assert.equal(configuracionWebchat({}), null);
+  assert.equal(configuracionWebchat({ CONNECT_WIDGET_SCRIPT_URL: 'http://x.my.connect.aws/a.js', CONNECT_WIDGET_ID: 'a', CONNECT_SNIPPET_ID: 'b' }), null);
+  assert.equal(configuracionWebchat({ CONNECT_WIDGET_SCRIPT_URL: 'https://x.my.connect.aws/a.js', CONNECT_WIDGET_ID: 'a"><script>', CONNECT_SNIPPET_ID: 'b' }), null);
+});
+
+test('webchat de Connect: arma el fragmento oficial con los ids', () => {
+  const c = configuracionWebchat({ CONNECT_WIDGET_SCRIPT_URL: 'https://x.my.connect.aws/connectwidget/static/amazon-connect-chat-interface-client.js', CONNECT_WIDGET_ID: 'abc-123', CONNECT_SNIPPET_ID: 'QVFJREFIaG=' });
+  const f = fragmentoWebchat(c);
+  assert.match(f, /amazon_connect\("snippetId","QVFJREFIaG="\)/);
+  assert.match(f, /"amazon_connect","abc-123"\)/);
+  assert.ok(!f.includes('</script'));
+});

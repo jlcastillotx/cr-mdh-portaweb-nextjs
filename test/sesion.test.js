@@ -15,7 +15,9 @@ test('una sesión alterada o vencida no se acepta', () => {
   const [datos, firma] = v.split('.');
   const otro = Buffer.from(JSON.stringify({ correo: 'intruso@x.com', exp: 9999999999 })).toString('base64url');
   assert.equal(abrir(`${otro}.${firma}`), null);
-  assert.equal(abrir(`${datos}.x${firma.slice(1)}`), null);
+  // Firma alterada: se cambia su primer carácter por otro distinto (con una letra fija, 1 de cada 64 firmas ya
+  // empieza por ella y la prueba fallaba al azar).
+  assert.equal(abrir(`${datos}.${firma[0] === 'x' ? 'y' : 'x'}${firma.slice(1)}`), null);
   assert.equal(abrir(sellar({ correo: 'a@b.c' }, 60, Date.now() - 120000)), null);
   assert.equal(abrir('basura'), null);
 });

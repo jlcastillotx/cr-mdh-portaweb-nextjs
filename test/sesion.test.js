@@ -23,3 +23,19 @@ test('una sesión alterada o vencida no se acepta', () => {
 test('publicar un nodo purga su página y la portada', () => {
   assert.deepEqual(rutasAfectadas('12'), ['/', '/node/12']);
 });
+
+test('purga: una o las dos CDN según PURGA_PROVEEDOR', async () => {
+  const { proveedoresPurga, purgar } = await import('../lib/purga.js');
+  assert.deepEqual(proveedoresPurga('cloudfront'), ['cloudfront']);
+  assert.deepEqual(proveedoresPurga('akamai,cloudfront'), ['akamai', 'cloudfront']);
+  assert.deepEqual(proveedoresPurga(' akamai , akamai '), ['akamai']);
+  assert.deepEqual(proveedoresPurga('ninguno'), []);
+  assert.deepEqual(proveedoresPurga(undefined), []);
+  // CloudFront sin distribución falla, pero Akamai se intenta igual y el error nombra la CDN que falló.
+  const antes = process.env.PURGA_CLOUDFRONT_ID;
+  delete process.env.PURGA_CLOUDFRONT_ID;
+  await assert.rejects(purgar(['/'], ['akamai', 'cloudfront']), /cloudfront: PURGA_CLOUDFRONT_ID/);
+  if (antes !== undefined) process.env.PURGA_CLOUDFRONT_ID = antes;
+  const r = await purgar(['/'], ['akamai']);
+  assert.equal(r.proveedores[0].proveedor, 'akamai');
+});

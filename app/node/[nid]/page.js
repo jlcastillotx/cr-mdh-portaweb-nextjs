@@ -3,14 +3,14 @@ import { datosPortada, fechaLarga, nodoPorNid } from '../../../lib/drupal.js';
 import { verNodo } from '../../../lib/editorial.js';
 import { Encabezado, Pie } from '../../_componentes/Marco.js';
 import BarraFlujo from '../../_componentes/BarraFlujo.js';
-import { esEditor, exigirUsuario } from '../../_servidor.js';
+import { esEditor, exigirSesion, siSesionVencida } from '../../_servidor.js';
 
 export const dynamic = 'force-dynamic';
 
 export default async function Nodo({ params, searchParams }) {
   const { nid } = await params;
   const editor = esEditor();
-  const usuario = editor ? await exigirUsuario() : null;
+  const { usuario = null, acceso } = editor ? await exigirSesion() : {};
   const p = editor ? await searchParams : {};
 
   // Público: versión publicada (JSON:API). Editor: última revisión (puede ser un borrador) desde la API editorial.
@@ -18,8 +18,9 @@ export default async function Nodo({ params, searchParams }) {
   let flujo = null;
   if (editor) {
     try {
-      flujo = await verNodo(nid);
+      flujo = await verNodo(nid, acceso);
     } catch (e) {
+      siSesionVencida(e);
       if (e.estado === 404) notFound();
       throw e;
     }

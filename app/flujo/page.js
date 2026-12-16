@@ -2,19 +2,20 @@ import { notFound } from 'next/navigation';
 import { fechaLarga } from '../../lib/drupal.js';
 import { pendientes } from '../../lib/editorial.js';
 import { Encabezado } from '../_componentes/Marco.js';
-import { esEditor, exigirUsuario } from '../_servidor.js';
+import { esEditor, exigirSesion, siSesionVencida } from '../_servidor.js';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Flujo de aprobación' };
 
 export default async function Flujo() {
   if (!esEditor()) notFound();
-  const usuario = await exigirUsuario();
+  const { usuario, acceso } = await exigirSesion();
   let lista = [];
   let error = '';
   try {
-    lista = await pendientes();
+    lista = await pendientes(acceso);
   } catch (e) {
+    siSesionVencida(e);
     error = e.message;
   }
   const enRevision = lista.filter((n) => n.estado === 'review');

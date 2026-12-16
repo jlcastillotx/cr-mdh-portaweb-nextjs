@@ -2,9 +2,18 @@ import { notFound } from 'next/navigation';
 import { Encabezado } from '../_componentes/Marco.js';
 import { esEditor, destinoSeguro } from '../_servidor.js';
 import { modoAutenticacion, oidcConfigurado } from '../../lib/identidad.js';
+import { drupalOauthConfigurado } from '../../lib/oauthDrupal.js';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Iniciar sesión' };
+
+function BotonInstitucional({ volver }) {
+  return (
+    <a className="boton" href={`/auth/inicio?volver=${encodeURIComponent(volver)}`}>
+      Iniciar sesión con la cuenta institucional
+    </a>
+  );
+}
 
 export default async function Login({ searchParams }) {
   if (!esEditor()) notFound();
@@ -21,11 +30,25 @@ export default async function Login({ searchParams }) {
         <p className="panel__intro">Portal de editores del Ministerio de Hacienda.</p>
         {error ? <p className="alerta" role="alert">No se pudo iniciar sesión: {String(error)}</p> : null}
 
-        {modo === 'oidc' ? (
+        {modo === 'drupal' ? (
+          drupalOauthConfigurado() ? (
+            <>
+              <BotonInstitucional volver={volver} />
+              {error ? (
+                <p className="nota">
+                  ¿Entró con otra cuenta? <a href="/portal/salir">Cierre la sesión institucional</a> e intente de nuevo.
+                </p>
+              ) : null}
+            </>
+          ) : (
+            <p className="alerta" role="status">
+              El inicio de sesión (Drupal con Entra ID) todavía no está configurado: faltan DRUPAL_OAUTH_CLIENT_ID,
+              DRUPAL_OAUTH_CLIENT_SECRET o DRUPAL_BASE_URL.
+            </p>
+          )
+        ) : modo === 'oidc' ? (
           oidcConfigurado() ? (
-            <a className="boton" href={`/auth/inicio?volver=${encodeURIComponent(volver)}`}>
-              Iniciar sesión con la cuenta institucional
-            </a>
+            <BotonInstitucional volver={volver} />
           ) : (
             <p className="alerta" role="status">
               El inicio de sesión (Entra ID) todavía no está configurado: faltan OIDC_ISSUER, OIDC_CLIENT_ID y el

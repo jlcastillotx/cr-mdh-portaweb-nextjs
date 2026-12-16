@@ -2,20 +2,21 @@ import { notFound } from 'next/navigation';
 import { verNodo } from '../../../lib/editorial.js';
 import { accionGuardar } from '../../_acciones.js';
 import { Encabezado } from '../../_componentes/Marco.js';
-import { esEditor, exigirUsuario } from '../../_servidor.js';
+import { esEditor, exigirSesion, siSesionVencida } from '../../_servidor.js';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Editar contenido' };
 
 export default async function Editar({ params, searchParams }) {
   if (!esEditor()) notFound();
-  const usuario = await exigirUsuario();
+  const { usuario, acceso } = await exigirSesion();
   const { nid } = await params;
   const { error } = await searchParams;
   let nodo;
   try {
-    nodo = await verNodo(nid);
+    nodo = await verNodo(nid, acceso);
   } catch (e) {
+    siSesionVencida(e);
     if (e.estado === 404) notFound();
     throw e;
   }

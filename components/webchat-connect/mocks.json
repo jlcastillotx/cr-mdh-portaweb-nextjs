@@ -1,0 +1,12 @@
+{
+  "mocks": [
+    {
+      "name": "Default",
+      "props": {
+        "scriptUrl": "https://example.my.connect.aws/connectwidget/static/amazon-connect-chat-interface-client.js",
+        "widgetId": "abc-123",
+        "snippetId": "QVFJREFIaG="
+      }
+    }
+  ]
+}

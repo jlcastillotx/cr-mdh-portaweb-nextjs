@@ -1,0 +1,34 @@
+name: Webchat Connect
+machineName: webchat_connect
+status: true
+required:
+  - scriptUrl
+  - widgetId
+  - snippetId
+props:
+  properties:
+    scriptUrl:
+      title: Script URL
+      description: HTTPS URL of the Amazon Connect widget script.
+      type: string
+      format: uri
+      examples:
+        - https://example.my.connect.aws/connectwidget/static/amazon-connect-chat-interface-client.js
+    widgetId:
+      title: Widget ID
+      type: string
+      examples:
+        - abc-123
+    snippetId:
+      title: Snippet ID
+      type: string
+      examples:
+        - QVFJREFIaG=
+    backgroundColor:
+      title: Background color
+      description: Hex color of the chat button, e.g. #123456.
+      type: string
+      default: '#123456'
+      examples:
+        - '#123456'
+slots: {}

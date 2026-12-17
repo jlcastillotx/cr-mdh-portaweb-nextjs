@@ -1,24 +1,30 @@
-import { cva } from 'class-variance-authority';
-import { cn } from 'drupal-canvas';
+import { cva } from "class-variance-authority";
+import { cn } from "drupal-canvas";
 
 const rowVariants = cva(
-  'group/row grid grid-cols-[repeat(var(--table-columns,4),minmax(0,1fr))] items-center',
+  "group/row grid grid-cols-[repeat(var(--table-columns,4),minmax(0,1fr))] items-center",
   {
     variants: {
       variant: {
-        header: 'bg-brand-navy text-white',
-        default: 'border-b border-brand-gray/30 text-brand-navy last:border-b-0',
-        accent: 'border-b border-brand-gray/30 text-brand-navy last:border-b-0',
+        header: "bg-brand-navy text-white",
+        default:
+          "border-b border-brand-gray/30 text-brand-navy last:border-b-0",
+        accent: "border-b border-brand-gray/30 text-brand-navy last:border-b-0",
       },
     },
-    defaultVariants: { variant: 'default' },
+    defaultVariants: { variant: "default" },
   },
 );
 
-const TableRow = ({ variant = 'default', spacedAbove = false, className, cells }) => {
+const TableRow = ({
+  variant = "default",
+  spacedAbove = false,
+  className,
+  cells,
+}) => {
   return (
     <div
-      className={cn(rowVariants({ variant }), spacedAbove && 'mt-6', className)}
+      className={cn(rowVariants({ variant }), spacedAbove && "mt-6", className)}
       data-variant={variant}
       role="row"
     >

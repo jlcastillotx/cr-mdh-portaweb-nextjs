@@ -1,10 +1,12 @@
+import type { Page } from '@drupal-canvas/headless-next';
+
 export type EditorHeaderProps = {
-    page: unknown;
+    page: Page;
     fieldsLocked: boolean;
     setFieldsLocked: (locked: boolean) => void;
     saving: boolean;
     loadingPage: boolean;
-    loadedPage: unknown;
+    loadedPage: { unsupportedEdit: boolean } | null;
     dirty: boolean;
     saveDraft: () => void;
     saveError: string | null;

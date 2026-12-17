@@ -1,0 +1,41 @@
+name: Noticias
+machineName: noticias
+status: true
+required:
+  - viewName
+props:
+  properties:
+    heading:
+      title: Heading
+      type: string
+      default: Noticias
+      examples:
+        - Noticias
+    viewName:
+      title: View name
+      description: Machine name of the Drupal view that provides the news.
+      type: string
+      default: noticias
+      examples:
+        - noticias
+    listDisplayId:
+      title: List display ID
+      description: Views block display shown as the list on the left.
+      type: string
+      default: block_1
+      examples:
+        - block_1
+    cardsDisplayId:
+      title: Cards display ID
+      description: Views attachment display shown as cards in the center and right.
+      type: string
+      default: attachment_1
+      examples:
+        - attachment_1
+    cardLinkLabel:
+      title: Card link label
+      type: string
+      default: Ver más
+      examples:
+        - Ver más
+slots: {}

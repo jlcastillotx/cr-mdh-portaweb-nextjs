@@ -1,0 +1,46 @@
+name: Procesos
+machineName: procesos
+status: true
+required:
+  - viewName
+  - displayId
+props:
+  properties:
+    viewName:
+      title: View name
+      description: Machine name of the Drupal view that provides the processes.
+      type: string
+      default: procesos
+      examples:
+        - procesos
+    displayId:
+      title: Display ID
+      description: Machine name of the Views block display (for example block_1).
+      type: string
+      default: block_1
+      examples:
+        - block_1
+    defaultButtonLabel:
+      title: Default button label
+      description: Used when the link field has no title.
+      type: string
+      default: Más información AQUÍ
+      examples:
+        - Más información AQUÍ
+    autoplaySeconds:
+      title: Autoplay seconds
+      description: Seconds between slides. Use 0 to disable autoplay.
+      type: integer
+      default: 8
+      minimum: 0
+      maximum: 60
+      examples:
+        - 8
+    ariaLabel:
+      title: Aria label
+      type: string
+      examples:
+        - Procesos
+slots:
+  logo:
+    title: Logo

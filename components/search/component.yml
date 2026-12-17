@@ -1,0 +1,30 @@
+name: Search
+machineName: search
+status: true
+required: []
+props:
+  properties:
+    action:
+      title: Action
+      description: Path the search form submits to.
+      type: string
+      examples:
+        - /search
+    paramName:
+      title: Param name
+      description: Name of the query string parameter that carries the search text.
+      type: string
+      examples:
+        - q
+    placeholder:
+      title: Placeholder
+      type: string
+      examples:
+        - Buscar
+    label:
+      title: Label
+      description: Label announced by screen readers for the button and input.
+      type: string
+      examples:
+        - Buscar
+slots: {}

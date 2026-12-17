@@ -1,0 +1,26 @@
+name: Footer Link Group
+machineName: footer-link-group
+status: true
+required:
+  - title
+props:
+  properties:
+    title:
+      title: Title
+      type: string
+      examples:
+        - Enlaces directos
+    linkColumns:
+      title: Link Columns
+      type: integer
+      enum:
+        - 1
+        - 2
+      meta:enum:
+        1: '1'
+        2: '2'
+      examples:
+        - 1
+slots:
+  items:
+    title: Items

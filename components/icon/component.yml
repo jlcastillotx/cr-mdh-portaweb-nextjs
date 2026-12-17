@@ -1,0 +1,136 @@
+﻿name: Icon
+machineName: icon
+status: true
+required:
+  - icon
+props:
+  properties:
+    icon:
+      title: Icon
+      type: string
+      examples:
+        - home
+      enum:
+        - home
+        - search
+        - user
+        - mail
+        - phone
+        - calendar
+        - document
+        - download
+        - external_link
+        - arrow_right
+        - check
+        - info
+        - arrow_up
+        - world_check
+        - payment_calendar
+        - consultation
+        - treasury
+        - accounting
+        - shopping_cart
+        - fiscal_report
+        - statistics
+        - budget
+        - network
+        - illicit_trade
+        - documents
+      meta:enum:
+        home: Home
+        search: Search
+        user: User
+        mail: Mail
+        phone: Phone
+        calendar: Calendar
+        document: Document
+        download: Download
+        external_link: External link
+        arrow_right: Arrow right
+        check: Check
+        info: Info
+        arrow_up: Arrow up
+        world_check: Customs (globe with check)
+        payment_calendar: Payment calendar
+        consultation: Public consultation
+        treasury: Treasury (coins)
+        accounting: Accounting procedures
+        shopping_cart: Public procurement (cart)
+        fiscal_report: Fiscal report
+        statistics: Statistics (bars)
+        budget: Budget (money bag)
+        network: Integrated system (network)
+        illicit_trade: Illicit trade commission
+        documents: Documents
+    size:
+      title: Size
+      type: string
+      default: medium
+      examples:
+        - medium
+      enum:
+        - small
+        - medium
+        - large
+        - extra_large
+      meta:enum:
+        small: Small
+        medium: Medium
+        large: Large
+        extra_large: Extra Large
+    color:
+      title: Color
+      type: string
+      default: current
+      examples:
+        - current
+      enum:
+        - current
+        - navy
+        - blue
+        - white
+        - orange
+      meta:enum:
+        current: Inherit text color
+        navy: Navy
+        blue: Blue
+        white: White
+        orange: Orange
+    marginTop:
+      title: Margin top
+      description: Pixels.
+      type: integer
+      default: 0
+      examples:
+        - 0
+    marginRight:
+      title: Margin right
+      description: Pixels.
+      type: integer
+      default: 0
+      examples:
+        - 0
+    marginBottom:
+      title: Margin bottom
+      description: Pixels.
+      type: integer
+      default: 0
+      examples:
+        - 0
+    marginLeft:
+      title: Margin left
+      description: Pixels.
+      type: integer
+      default: 0
+      examples:
+        - 0
+    link:
+      title: Link
+      type: string
+      format: uri-reference
+    accessibleLabel:
+      title: Accessible label
+      type: string
+      examples:
+        - Home page
+slots: {}

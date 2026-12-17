@@ -1,0 +1,105 @@
+name: Hero slide
+machineName: hero-slide
+status: true
+required:
+  - image
+  - contentAlignment
+props:
+  properties:
+    image:
+      title: Image
+      type: object
+      examples:
+        - src: https://placehold.co/1920x600@2x.png
+          alt: Example image placeholder
+          width: 1920
+          height: 600
+      $ref: json-schema-definitions://canvas.module/image
+    contentAlignment:
+      title: Content alignment
+      description: Horizontal position of the content column over the image.
+      type: string
+      default: left
+      examples:
+        - left
+      enum:
+        - left
+        - center
+        - right
+      meta:enum:
+        left: Left
+        center: Center
+        right: Right
+    contentWidth:
+      title: Content width
+      description: Maximum width of the content column. Use a narrower width when the text is hard to read over the image.
+      type: string
+      default: medium
+      examples:
+        - medium
+      enum:
+        - small
+        - medium
+        - large
+        - xlarge
+      meta:enum:
+        small: Small
+        medium: Medium
+        large: Large
+        xlarge: Extra large
+    contentVerticalPosition:
+      title: Content vertical position
+      description: Vertical position of the content column. Top leaves room above the bottom band of the artwork.
+      type: string
+      default: center
+      examples:
+        - center
+      enum:
+        - top
+        - center
+        - bottom
+      meta:enum:
+        top: Top
+        center: Center
+        bottom: Bottom
+    contentHorizontalOffset:
+      title: Content horizontal offset
+      description: Moves the content away from the edge it is aligned to (desktop only). Ignored when centered.
+      type: string
+      default: none
+      examples:
+        - none
+      enum:
+        - none
+        - small
+        - medium
+        - large
+        - xlarge
+      meta:enum:
+        none: None
+        small: Small
+        medium: Medium
+        large: Large
+        xlarge: Extra large
+    contentScale:
+      title: Content scale
+      description: Scales all content (text, buttons) in percent. Use a smaller value if the text is too large for the space.
+      type: string
+      default: '100'
+      examples:
+        - '100'
+      enum:
+        - '75'
+        - '90'
+        - '100'
+        - '110'
+        - '125'
+      meta:enum:
+        '75': 75%
+        '90': 90%
+        '100': 100%
+        '110': 110%
+        '125': 125%
+slots:
+  content:
+    title: Content

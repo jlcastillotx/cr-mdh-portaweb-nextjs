@@ -1,0 +1,13 @@
+name: Main navigation
+machineName: main-navigation
+status: true
+required: []
+props:
+  properties:
+    menuName:
+      title: Menu name
+      description: Machine name of the Drupal menu to render.
+      type: string
+      examples:
+        - main
+slots: {}

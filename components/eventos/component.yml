@@ -1,0 +1,42 @@
+name: Eventos
+machineName: eventos
+status: true
+required:
+  - viewName
+props:
+  properties:
+    viewName:
+      title: View name
+      description: Machine name of the Drupal view that provides the events.
+      type: string
+      default: eventos
+      examples:
+        - eventos
+    displayId:
+      title: Display ID
+      description: Machine name of the Views block display (for example block_1).
+      type: string
+      default: block_1
+      examples:
+        - block_1
+    virtualLabel:
+      title: Virtual label
+      description: Badge shown for events marked as virtual.
+      type: string
+      default: Charla virtual
+      examples:
+        - Charla virtual
+    inPersonLabel:
+      title: In-person label
+      description: Badge shown for events that are not virtual.
+      type: string
+      default: Charla presencial
+      examples:
+        - Charla presencial
+    ariaLabel:
+      title: Aria label
+      type: string
+      default: Eventos
+      examples:
+        - Eventos
+slots: {}

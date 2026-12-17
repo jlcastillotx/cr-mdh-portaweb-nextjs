@@ -1,0 +1,57 @@
+name: Columns
+machineName: columns
+status: true
+required:
+  - columns
+props:
+  properties:
+    columns:
+      title: Columns
+      type: string
+      examples:
+        - '3'
+      enum:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+      meta:enum:
+        '1': 1 column
+        '2': 2 columns
+        '3': 3 columns
+        '4': 4 columns
+    gap:
+      title: Gap
+      type: string
+      examples:
+        - medium
+      enum:
+        - none
+        - small
+        - medium
+        - large
+        - extra_large
+      meta:enum:
+        none: None
+        small: Small
+        medium: Medium
+        large: Large
+        extra_large: Extra Large
+    verticalAlignment:
+      title: Vertical alignment
+      type: string
+      examples:
+        - stretch
+      enum:
+        - stretch
+        - start
+        - center
+        - end
+      meta:enum:
+        stretch: Stretch
+        start: Top
+        center: Center
+        end: Bottom
+slots:
+  content:
+    title: Content

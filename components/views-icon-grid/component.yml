@@ -1,0 +1,54 @@
+name: Views icon grid
+machineName: views-icon-grid
+status: true
+required:
+  - viewName
+  - displayId
+props:
+  properties:
+    heading:
+      title: Heading
+      type: string
+      examples:
+        - Más Servicios e Información
+    viewName:
+      title: View name
+      description: Machine name of the Drupal view that provides the items.
+      type: string
+      examples:
+        - servicios_e_informacion
+    displayId:
+      title: Display ID
+      description: Machine name of the Views block display (for example block_1).
+      type: string
+      default: block_1
+      examples:
+        - block_1
+    titleField:
+      title: Title field
+      type: string
+      default: title
+      examples:
+        - title
+    linkField:
+      title: Link field
+      description: Field used as the item link. Node path aliases are used when the field is "path".
+      type: string
+      default: path
+      examples:
+        - path
+    iconField:
+      title: Icon field
+      description: Media reference field that holds the SVG icon.
+      type: string
+      default: field_icon_image
+      examples:
+        - field_icon_image
+    mediaFileField:
+      title: Media file field
+      description: Field of the media entity that holds the file (field_media_image or field_media_file).
+      type: string
+      default: field_media_image
+      examples:
+        - field_media_image
+slots: {}

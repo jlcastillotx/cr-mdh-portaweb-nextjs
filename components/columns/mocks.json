@@ -1,0 +1,136 @@
+{
+  "mocks": [
+    {
+      "name": "1 column",
+      "props": {
+        "columns": "1",
+        "gap": "medium",
+        "verticalAlignment": "stretch"
+      },
+      "slots": { "content": ["item-1", "item-2"] },
+      "elements": {
+        "item-1": {
+          "type": "text",
+          "props": {
+            "text": "Item 1",
+            "textColor": "dark",
+            "textSize": "normal"
+          }
+        },
+        "item-2": {
+          "type": "text",
+          "props": {
+            "text": "Item 2",
+            "textColor": "dark",
+            "textSize": "normal"
+          }
+        }
+      }
+    },
+    {
+      "name": "2 columns",
+      "props": {
+        "columns": "2",
+        "gap": "medium",
+        "verticalAlignment": "stretch"
+      },
+      "slots": { "content": ["item-1", "item-2"] },
+      "elements": {
+        "item-1": {
+          "type": "text",
+          "props": {
+            "text": "Item 1",
+            "textColor": "dark",
+            "textSize": "normal"
+          }
+        },
+        "item-2": {
+          "type": "text",
+          "props": {
+            "text": "Item 2",
+            "textColor": "dark",
+            "textSize": "normal"
+          }
+        }
+      }
+    },
+    {
+      "name": "3 columns",
+      "props": {
+        "columns": "3",
+        "gap": "medium",
+        "verticalAlignment": "stretch"
+      },
+      "slots": { "content": ["item-1", "item-2", "item-3"] },
+      "elements": {
+        "item-1": {
+          "type": "text",
+          "props": {
+            "text": "Item 1",
+            "textColor": "dark",
+            "textSize": "normal"
+          }
+        },
+        "item-2": {
+          "type": "text",
+          "props": {
+            "text": "Item 2",
+            "textColor": "dark",
+            "textSize": "normal"
+          }
+        },
+        "item-3": {
+          "type": "text",
+          "props": {
+            "text": "Item 3",
+            "textColor": "dark",
+            "textSize": "normal"
+          }
+        }
+      }
+    },
+    {
+      "name": "4 columns",
+      "props": {
+        "columns": "4",
+        "gap": "medium",
+        "verticalAlignment": "stretch"
+      },
+      "slots": { "content": ["item-1", "item-2", "item-3", "item-4"] },
+      "elements": {
+        "item-1": {
+          "type": "text",
+          "props": {
+            "text": "Item 1",
+            "textColor": "dark",
+            "textSize": "normal"
+          }
+        },
+        "item-2": {
+          "type": "text",
+          "props": {
+            "text": "Item 2",
+            "textColor": "dark",
+            "textSize": "normal"
+          }
+        },
+        "item-3": {
+          "type": "text",
+          "props": {
+            "text": "Item 3",
+            "textColor": "dark",
+            "textSize": "normal"
+          }
+        },
+        "item-4": {
+          "type": "text",
+          "props": {
+            "text": "Item 4",
+            "textColor": "dark",
+            "textSize": "normal"
+          }
+        }
+      }
+    }
+  ]
+}

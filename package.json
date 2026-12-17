@@ -11,13 +11,63 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "workbench": "canvas-workbench",
+    "lint": "eslint .",
+    "type-check": "tsc --noEmit",
+    "test:auth": "node --conditions=react-server --experimental-strip-types --test lib/auth/entra-identity.test.mts lib/auth/canvas-bridge-assertion.test.mts lib/auth/local-demo-auth.test.mts",
+    "test:editor": "vitest run app/admin/structure/content/admin-routes.test.tsx components/canvas-editor/CanvasEditor.test.tsx components/canvas-editor/CanvasEditor.drag.test.tsx components/canvas-editor/CanvasPageEditor.test.tsx components/canvas-editor/CanvasPagePreview.test.tsx lib/canvas-editor/page-state.test.ts lib/canvas-editor/render-tree.test.ts lib/canvas-editor/tree.test.ts lib/canvas-editor/save-page.test.ts lib/canvas-editor/read-pages.test.ts lib/canvas-editor/editor-access.test.ts",
+    "check": "npm run lint && npm run type-check"
   },
   "dependencies": {
     "@aws-sdk/client-cloudfront": "3.1184.0",
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@drupal-canvas/headless": "^0.11.0",
+    "@drupal-canvas/headless-next": "^0.8.0",
+    "@drupal-canvas/headless-react": "^0.5.1",
+    "class-variance-authority": "^0.7.1",
+    "drupal-canvas": "^0.7.1",
     "next": "16.5.0",
+    "next-auth": "^5.0.0-beta.32",
     "openid-client": "6.9.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-icons": "^5.7.0",
+    "server-only": "^0.0.1",
+    "swr": "^2.5.1"
+  },
+  "overrides": {
+    "postcss": "^8.5.10",
+    "sharp": "^0.35.3"
+  },
+  "devDependencies": {
+    "@drupal-canvas/cli": "^0.26.2",
+    "@drupal-canvas/eslint-config": "^0.10.1",
+    "@drupal-canvas/workbench": "^0.13.2",
+    "@tailwindcss/postcss": "^4.1.18",
+    "@tailwindcss/typography": "^0.5.20",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "^16.4.3",
+    "jsdom": "^26.1.0",
+    "tailwindcss": "^4.1.18",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.1": true,
+    "fsevents@2.3.3": true,
+    "unrs-resolver@1.12.2": true
+  },
+  "volta": {
+    "node": "22.19.0",
+    "npm": "10.2.0"
   }
 }

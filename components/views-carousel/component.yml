@@ -1,0 +1,55 @@
+name: Views carousel
+machineName: views-carousel
+status: true
+required:
+  - viewName
+  - displayId
+props:
+  properties:
+    viewName:
+      title: View name
+      description: Machine name of the Drupal view that provides the items.
+      type: string
+      examples:
+        - noticias
+    displayId:
+      title: Display ID
+      description: Machine name of the Views block display (for example block_1).
+      type: string
+      default: block_1
+      examples:
+        - block_1
+    titleField:
+      title: Title field
+      description: Field of each view row used as the item label.
+      type: string
+      default: title
+      examples:
+        - title
+    linkField:
+      title: Link field
+      description: Field of each view row used as the item link. Node path aliases are used when the field is "path".
+      type: string
+      default: path
+      examples:
+        - path
+    imageField:
+      title: Image field
+      description: Optional field of each view row used as the item icon. It must resolve to an image URL.
+      type: string
+      examples:
+        - field_icono
+    visibleItems:
+      title: Visible items
+      type: integer
+      default: 6
+      minimum: 2
+      maximum: 8
+      examples:
+        - 6
+    ariaLabel:
+      title: Aria label
+      type: string
+      examples:
+        - Accesos rápidos
+slots: {}

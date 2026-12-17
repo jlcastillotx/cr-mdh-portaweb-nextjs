@@ -1,0 +1,44 @@
+{
+  "mocks": [
+    {
+      "name": "Wide",
+      "props": {
+        "width": "wide",
+        "verticalPadding": "medium"
+      },
+      "slots": {
+        "content": ["intro"]
+      },
+      "elements": {
+        "intro": {
+          "type": "text",
+          "props": {
+            "text": "Content inside a wide container.",
+            "textColor": "dark",
+            "textSize": "normal"
+          }
+        }
+      }
+    },
+    {
+      "name": "Narrow",
+      "props": {
+        "width": "narrow",
+        "verticalPadding": "large"
+      },
+      "slots": {
+        "content": ["intro"]
+      },
+      "elements": {
+        "intro": {
+          "type": "text",
+          "props": {
+            "text": "Content inside a narrow container.",
+            "textColor": "dark",
+            "textSize": "normal"
+          }
+        }
+      }
+    }
+  ]
+}

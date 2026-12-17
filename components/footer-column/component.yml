@@ -1,0 +1,14 @@
+name: Footer Column
+machineName: footer-column
+status: true
+required: []
+props:
+  properties:
+    showBackToTop:
+      title: Show Back To Top
+      type: boolean
+      examples:
+        - false
+slots:
+  content:
+    title: Content

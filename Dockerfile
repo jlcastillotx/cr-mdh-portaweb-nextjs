@@ -6,7 +6,8 @@ ARG BASE_IMAGE
 FROM ${BASE_IMAGE} AS construccion
 WORKDIR /app
 COPY --chown=node:node package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
+# NODE_ENV=production (imagen base) omite devDependencies; el build necesita tailwind y typescript.
+RUN npm ci --include=dev --no-audit --no-fund
 COPY --chown=node:node . .
 RUN npm run build
 

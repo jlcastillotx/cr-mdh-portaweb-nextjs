@@ -1,0 +1,55 @@
+﻿name: Divider
+machineName: divider
+status: true
+required:
+  - color
+  - thickness
+props:
+  properties:
+    color:
+      title: Color
+      type: string
+      default: gray
+      examples:
+        - gray
+      enum:
+        - dark
+        - light
+        - black
+        - navy
+        - blue
+        - blueSoft
+        - white
+        - gold
+        - goldSoft
+        - gray
+        - orange
+        - orangeSoft
+      meta:enum:
+        dark: Dark
+        light: Light
+        black: Black
+        navy: Navy
+        blue: Blue
+        blueSoft: Blue Soft
+        white: White
+        gold: Gold
+        goldSoft: Gold Soft
+        gray: Gray
+        orange: Orange
+        orangeSoft: Orange Soft
+    thickness:
+      title: Thickness
+      type: string
+      default: thin
+      examples:
+        - thin
+      enum:
+        - thin
+        - medium
+        - thick
+      meta:enum:
+        thin: Thin (1px)
+        medium: Medium (2px)
+        thick: Thick (4px)
+slots: {}

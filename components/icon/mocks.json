@@ -1,0 +1,18 @@
+﻿{
+  "mocks": [
+    {
+      "name": "Medium home icon",
+      "root": "demo-icon",
+      "elements": {
+        "demo-icon": {
+          "type": "icon",
+          "props": {
+            "icon": "home",
+            "size": "medium",
+            "accessibleLabel": "Home"
+          }
+        }
+      }
+    }
+  ]
+}

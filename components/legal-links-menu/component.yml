@@ -1,0 +1,13 @@
+name: Legal links menu
+machineName: legal-links-menu
+status: true
+required: []
+props:
+  properties:
+    menuName:
+      title: Menu name
+      description: Machine name of the Drupal menu to render.
+      type: string
+      examples:
+        - legal-links
+slots: {}

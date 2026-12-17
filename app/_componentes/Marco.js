@@ -1,3 +1,5 @@
+import Link from 'next/link.js';
+import WebchatConnect from './WebchatConnect.js';
 // Encabezado y pie comunes del sitio público (estructura de la portada de hacienda.go.cr).
 
 export const CONTACTO = [
@@ -23,10 +25,10 @@ export function BarraEditor({ usuario }) {
       <div className="contenedor barra-editor__fila">
         <span><strong>Modo edición</strong> · navegue el sitio y use «Editar» en cada página</span>
         <span className="barra-editor__acciones">
-          <a href="/flujo">Flujo de aprobación</a>
+          <Link href="/flujo">Flujo de aprobación</Link>
           <span aria-hidden="true">·</span>
           <span>{usuario.nombre} ({usuario.correo})</span>
-          <a href="/auth/salir">Salir</a>
+          <Link href="/auth/salir">Salir</Link>
         </span>
       </div>
     </div>
@@ -42,13 +44,13 @@ export function Encabezado({ menu, aviso, etiqueta, usuario }) {
       {aviso ? <div className="aviso" role="note">{aviso}</div> : null}
       <header className="encabezado">
         <div className="contenedor encabezado__fila">
-          <a href="/" className="marca" aria-label="Ministerio de Hacienda, inicio">
+          <Link href="/" className="marca" aria-label="Ministerio de Hacienda, inicio">
             <span className="marca__escudo" aria-hidden="true">MH</span>
             <span>
               <span className="marca__nombre">Ministerio de Hacienda</span>
               <span className="marca__pais">República de Costa Rica</span>
             </span>
-          </a>
+          </Link>
           {etiqueta ? <span className="etiqueta">{etiqueta}</span> : null}
         </div>
         <nav className="navegacion" aria-label="Menú principal">
@@ -67,6 +69,8 @@ export function Encabezado({ menu, aviso, etiqueta, usuario }) {
 
 export function Pie() {
   return (
+    <>
+    <WebchatConnect />
     <footer className="pie" id="contacto">
       <div className="contenedor">
         <p className="pie__contacto">
@@ -80,5 +84,6 @@ export function Pie() {
         <p className="pie__nota">Sitio en desarrollo · Contenido administrado en Drupal</p>
       </div>
     </footer>
+    </>
   );
 }

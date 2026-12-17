@@ -4,3 +4,14 @@ test
 .git
 *.md
 .env*
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+Dockerfile
+.dockerignore
+README.md
+coverage
+.vscode
+*.log

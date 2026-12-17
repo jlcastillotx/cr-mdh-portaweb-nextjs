@@ -1,0 +1,16 @@
+name: Footer
+machineName: footer
+status: true
+required: []
+props:
+  properties:
+    text:
+      title: Text
+      type: string
+      examples:
+        - 'Actualizado: Octubre 2026'
+slots:
+  columns:
+    title: Columns
+  legalLinks:
+    title: Legal Links

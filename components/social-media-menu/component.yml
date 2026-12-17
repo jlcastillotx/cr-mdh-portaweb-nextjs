@@ -1,0 +1,26 @@
+name: Social media menu
+machineName: social-media-menu
+status: true
+required: []
+props:
+  properties:
+    menuName:
+      title: Menu name
+      description: Machine name of the Drupal menu to render.
+      type: string
+      examples:
+        - social-media
+    theme:
+      title: Theme
+      description: Light shows navy icons on a light background. Dark shows white icons on a navy background.
+      type: string
+      enum:
+        - light
+        - dark
+      meta:enum:
+        light: Light
+        dark: Dark
+      default: light
+      examples:
+        - light
+slots: {}

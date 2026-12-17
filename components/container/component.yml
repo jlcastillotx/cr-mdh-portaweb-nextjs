@@ -1,0 +1,40 @@
+name: Container
+machineName: container
+status: true
+required:
+  - width
+props:
+  properties:
+    width:
+      title: Width
+      type: string
+      examples:
+        - wide
+      enum:
+        - narrow
+        - normal
+        - wide
+        - full
+      meta:enum:
+        narrow: Narrow
+        normal: Normal
+        wide: Wide
+        full: Full width
+    verticalPadding:
+      title: Vertical padding
+      type: string
+      examples:
+        - medium
+      enum:
+        - none
+        - small
+        - medium
+        - large
+      meta:enum:
+        none: None
+        small: Small
+        medium: Medium
+        large: Large
+slots:
+  content:
+    title: Content

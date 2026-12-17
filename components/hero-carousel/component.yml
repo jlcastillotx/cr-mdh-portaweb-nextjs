@@ -1,0 +1,23 @@
+﻿name: Hero carousel
+machineName: hero-carousel
+status: true
+required: []
+props:
+  properties:
+    autoplaySeconds:
+      title: Autoplay seconds
+      description: Seconds between slides. Use 0 to turn autoplay off.
+      type: integer
+      default: 8
+      minimum: 0
+      maximum: 60
+      examples:
+        - 8
+    ariaLabel:
+      title: Aria label
+      type: string
+      examples:
+        - Destacados
+slots:
+  slides:
+    title: Slides

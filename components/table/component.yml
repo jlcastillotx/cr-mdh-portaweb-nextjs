@@ -1,0 +1,19 @@
+name: Table
+machineName: table
+status: true
+required:
+  - columns
+props:
+  properties:
+    columns:
+      title: Columns
+      description: Number of columns. Every row lays its cells out on this many columns.
+      type: integer
+      default: 4
+      minimum: 1
+      maximum: 12
+      examples:
+        - 4
+slots:
+  rows:
+    title: Rows

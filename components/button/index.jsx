@@ -66,10 +66,11 @@ const Button = ({
   className = '',
   link = '#',
   variant,
+  alignment = 'left',
   editorCanvasUuid,
   ...props
 }) => {
-  return (
+  const button = (
     <a
       className={cn(buttonVariants({ variant }), className)}
       href={link}
@@ -85,6 +86,19 @@ const Button = ({
       </InlineEditableText>
       {children}
     </a>
+  );
+
+  // Sin wrapper en 'left' para no alterar el layout de usos existentes (p. ej. dentro de card).
+  if (alignment === 'left') return button;
+  return (
+    <div
+      className={cn(
+        'flex w-full',
+        alignment === 'center' ? 'justify-center' : 'justify-end',
+      )}
+    >
+      {button}
+    </div>
   );
 };
 

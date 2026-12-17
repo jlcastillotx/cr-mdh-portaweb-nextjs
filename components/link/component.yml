@@ -1,0 +1,25 @@
+name: Link
+machineName: link
+status: true
+required:
+  - text
+  - link
+props:
+  properties:
+    text:
+      title: Text
+      type: string
+      examples:
+        - ACUERDO MH-DM-ACDO-120-2022 EUROBONOS 2022 0212 2022
+    link:
+      title: Link
+      type: string
+      format: uri-reference
+      examples:
+        - /documentos/acuerdo.pdf
+    openInNewTab:
+      title: Open in New Tab
+      type: boolean
+      examples:
+        - false
+slots: {}

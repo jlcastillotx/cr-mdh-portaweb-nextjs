@@ -1,0 +1,20 @@
+{
+  "mocks": [
+    {
+      "name": "Default",
+      "props": {
+        "text": "ACUERDO MH-DM-ACDO-120-2022 EUROBONOS 2022 0212 2022",
+        "link": "#",
+        "openInNewTab": false
+      }
+    },
+    {
+      "name": "New tab",
+      "props": {
+        "text": "Modificación ACUERDO DM-MH-DM-ACDO-121-2022 EUROBONOS",
+        "link": "https://example.com/documento.pdf",
+        "openInNewTab": true
+      }
+    }
+  ]
+}

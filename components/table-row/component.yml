@@ -1,0 +1,30 @@
+name: Table Row
+machineName: table-row
+status: true
+required: []
+props:
+  properties:
+    variant:
+      title: Variant
+      type: string
+      default: default
+      examples:
+        - default
+      enum:
+        - header
+        - default
+        - accent
+      meta:enum:
+        header: Header (navy)
+        default: Default
+        accent: Accent (first cell in blue)
+    spacedAbove:
+      title: Spaced Above
+      description: Adds extra space above this row to visually separate a group of rows.
+      type: boolean
+      default: false
+      examples:
+        - false
+slots:
+  cells:
+    title: Cells

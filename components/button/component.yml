@@ -53,4 +53,18 @@ props:
       title: Link
       type: string
       format: uri-reference
+    alignment:
+      title: Alignment
+      type: string
+      default: left
+      examples:
+        - center
+      enum:
+        - left
+        - center
+        - right
+      meta:enum:
+        left: Left
+        center: Center
+        right: Right
 slots: {}

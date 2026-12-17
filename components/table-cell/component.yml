@@ -1,0 +1,28 @@
+name: Table Cell
+machineName: table-cell
+status: true
+required: []
+props:
+  properties:
+    text:
+      title: Text
+      type: string
+      examples:
+        - Cell text
+    alignment:
+      title: Alignment
+      type: string
+      default: center
+      examples:
+        - center
+      enum:
+        - left
+        - center
+        - right
+      meta:enum:
+        left: Left
+        center: Center
+        right: Right
+slots:
+  content:
+    title: Content

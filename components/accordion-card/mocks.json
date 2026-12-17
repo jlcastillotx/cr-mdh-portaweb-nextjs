@@ -1,0 +1,50 @@
+﻿{
+    "mocks":  [
+                  {
+                      "name":  "Open",
+                      "props":  {
+                                    "title":  "Acuerdos Ministeriales",
+                                    "headingElement":  "h3",
+                                    "defaultOpen":  true
+                                },
+                      "slots":  {
+                                    "content":  [
+                                                    "open-text"
+                                                ]
+                                },
+                      "elements":  {
+                                       "open-text":  {
+                                                         "type":  "text",
+                                                         "props":  {
+                                                                       "text":  "\u003ch4\u003eI Semestre 2023\u003c/h4\u003e\u003cp\u003e\u003ca href=\"#\"\u003eACUERDO MH-DM-ACDO-120-2022 EUROBONOS 2022 0212 2022\u003c/a\u003e\u003c/p\u003e",
+                                                                       "textColor":  "blue",
+                                                                       "textSize":  "small"
+                                                                   }
+                                                     }
+                                   }
+                  },
+                  {
+                      "name":  "Closed",
+                      "props":  {
+                                    "title":  "2023 - II Semestre",
+                                    "headingElement":  "h3",
+                                    "defaultOpen":  false
+                                },
+                      "slots":  {
+                                    "content":  [
+                                                    "closed-text"
+                                                ]
+                                },
+                      "elements":  {
+                                       "closed-text":  {
+                                                           "type":  "text",
+                                                           "props":  {
+                                                                         "text":  "\u003cp\u003eContenido del acordeÃ³n.\u003c/p\u003e",
+                                                                         "textColor":  "dark",
+                                                                         "textSize":  "small"
+                                                                     }
+                                                       }
+                                   }
+                  }
+              ]
+}

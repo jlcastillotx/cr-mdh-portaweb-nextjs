@@ -21,7 +21,10 @@ props:
         - abc-123
     snippetId:
       title: Snippet ID
+      description: Full snippet ID from Amazon Connect.
       type: string
+      contentMediaType: text/html
+      x-formatting-context: block
       examples:
         - QVFJREFIaG=
     backgroundColor:

@@ -1,4 +1,4 @@
-name: Logo Card
+﻿name: Logo Card
 machineName: logo_card
 status: true
 required:
@@ -15,4 +15,14 @@ props:
           width: 800
           height: 600
       $ref: json-schema-definitions://canvas.module/image
+    link:
+      title: Link
+      type: string
+      format: uri-reference
+    openInNewTab:
+      title: Open in New Tab
+      type: boolean
+      examples:
+        - false
 slots: {}
+

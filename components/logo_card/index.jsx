@@ -10,7 +10,9 @@ const LogoCard = ({
     return null;
   }
 
-  const { src, alt, width, height } = image;
+  const { alt, width, height } = image;
+  // Drupal can return absolute http:// URLs behind a TLS-terminating proxy.
+  const src = image.src.replace(/^http:\/\//i, 'https://');
 
   const card = (
     <div

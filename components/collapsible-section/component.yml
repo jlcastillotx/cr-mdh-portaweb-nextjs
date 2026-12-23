@@ -1,0 +1,60 @@
+name: Collapsible Section
+machineName: collapsible-section
+status: true
+required:
+  - label
+props:
+  properties:
+    label:
+      title: Label
+      type: string
+      examples:
+        - Presentación
+    variant:
+      title: Variant
+      type: string
+      default: brand_blue
+      examples:
+        - brand_blue
+      enum:
+        - solid
+        - outline_dark
+        - outline_light
+        - brand_blue
+        - brand_navy
+        - brand_soft
+        - brand_gradient
+        - brand_gold
+        - brand_cta
+      meta:enum:
+        solid: Solid
+        outline_dark: Outline Dark
+        outline_light: Outline Light
+        brand_blue: Brand Blue
+        brand_navy: Brand Navy
+        brand_soft: Brand Soft
+        brand_gradient: Brand Gradient
+        brand_gold: Brand Gold
+        brand_cta: Brand CTA
+    defaultOpen:
+      title: Default Open
+      type: boolean
+      default: false
+    alignment:
+      title: Alignment
+      type: string
+      default: center
+      examples:
+        - center
+      enum:
+        - left
+        - center
+        - right
+      meta:enum:
+        left: Left
+        center: Center
+        right: Right
+slots:
+  content:
+    title: Content
+    description: Content to show or hide when the trigger is clicked. Accepts any component type.

@@ -9,7 +9,7 @@ const baseStyles = {
   svg: '[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
 };
 
-const buttonVariants = cva(
+export const buttonVariants = cva(
   cn(
     'inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-medium whitespace-nowrap transition-colors',
     baseStyles.disable,

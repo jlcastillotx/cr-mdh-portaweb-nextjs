@@ -14,6 +14,44 @@ props:
       maximum: 12
       examples:
         - 4
+    headerColor:
+      title: Header color
+      type: string
+      default: brand_navy
+      examples:
+        - brand_navy
+      enum:
+        - brand_navy
+        - brand_blue
+        - brand_blue_deep
+        - brand_orange
+        - brand_gold
+        - brand_blue_soft
+      meta:enum:
+        brand_navy: Navy
+        brand_blue: Blue
+        brand_blue_deep: Deep blue
+        brand_orange: Orange
+        brand_gold: Gold
+        brand_blue_soft: Soft blue
+    borderColor:
+      title: Row border color
+      type: string
+      default: brand_gray
+      examples:
+        - brand_gray
+      enum:
+        - brand_gray
+        - brand_blue_soft
+        - brand_blue
+        - brand_navy
+        - brand_gold
+      meta:enum:
+        brand_gray: Gray
+        brand_blue_soft: Soft blue
+        brand_blue: Blue
+        brand_navy: Navy
+        brand_gold: Gold
 slots:
   rows:
     title: Rows

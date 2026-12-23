@@ -15,7 +15,7 @@ props:
         - default
         - accent
       meta:enum:
-        header: Header (navy)
+        header: Header (uses the table header color)
         default: Default
         accent: Accent (first cell in blue)
     spacedAbove:

@@ -6,10 +6,11 @@ const rowVariants = cva(
   {
     variants: {
       variant: {
-        header: "bg-brand-navy text-white",
+        header:
+          "rounded-xl bg-[var(--table-header-bg,var(--color-brand-navy))] text-[color:var(--table-header-fg,var(--color-brand-white))]",
         default:
-          "border-b border-brand-gray/30 text-brand-navy last:border-b-0",
-        accent: "border-b border-brand-gray/30 text-brand-navy last:border-b-0",
+          "border-b border-[color:var(--table-row-border,var(--color-brand-gray))] text-brand-navy last:border-b-0",
+        accent: "border-b border-[color:var(--table-row-border,var(--color-brand-gray))] text-brand-navy last:border-b-0",
       },
     },
     defaultVariants: { variant: "default" },

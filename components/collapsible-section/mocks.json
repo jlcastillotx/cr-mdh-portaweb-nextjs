@@ -1,0 +1,68 @@
+{
+  "mocks": [
+    {
+      "name": "Brand Blue – Closed",
+      "props": {
+        "label": "Presentación",
+        "variant": "brand_blue",
+        "alignment": "center"
+      },
+      "slots": {
+        "content": ["cs-text-1"]
+      },
+      "elements": {
+        "cs-text-1": {
+          "type": "text",
+          "props": {
+            "text": "El Gobierno de la República de Costa Rica se encuentra ubicado en América Central, con una superficie de 51.100 Km2 y está conformado por tres poderes separados e independientes: Poder Legislativo, Poder Ejecutivo y Poder Judicial.",
+            "textColor": "dark",
+            "textSize": "normal"
+          }
+        }
+      }
+    },
+    {
+      "name": "Brand Blue – Default Open",
+      "props": {
+        "label": "Presentación",
+        "variant": "brand_blue",
+        "alignment": "center",
+        "defaultOpen": true
+      },
+      "slots": {
+        "content": ["cs-open-text-1"]
+      },
+      "elements": {
+        "cs-open-text-1": {
+          "type": "text",
+          "props": {
+            "text": "Este contenido se muestra por defecto al cargar la página.",
+            "textColor": "dark",
+            "textSize": "normal"
+          }
+        }
+      }
+    },
+    {
+      "name": "Brand Navy – Left Aligned",
+      "props": {
+        "label": "Ver más",
+        "variant": "brand_navy",
+        "alignment": "left"
+      },
+      "slots": {
+        "content": ["cs-navy-text-1"]
+      },
+      "elements": {
+        "cs-navy-text-1": {
+          "type": "text",
+          "props": {
+            "text": "Contenido adicional con alineación a la izquierda.",
+            "textColor": "dark",
+            "textSize": "normal"
+          }
+        }
+      }
+    }
+  ]
+}

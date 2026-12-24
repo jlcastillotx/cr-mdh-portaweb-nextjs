@@ -2,10 +2,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { canvasMiddleware } from "@drupal-canvas/headless-next/middleware";
 import { auth } from "@/auth";
+import { shield } from "@/lib/shield";
 
 const ADMIN_PREFIXES = ["/admin", "/dashboard"]; // List only your protected routes
 
 export default async function proxy(req: NextRequest) {
+  // 0. Optional site-wide Basic Auth (see lib/shield.ts)
+  const shielded = shield(req);
+  if (shielded) return shielded;
+
   const { pathname } = req.nextUrl;
   const isAdminRoute = ADMIN_PREFIXES.some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)

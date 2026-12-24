@@ -46,7 +46,7 @@ const CollapsibleSection = ({
   defaultOpen = false,
   variant = 'brand_blue',
   alignment = 'center',
-  className,
+  className = '',
   content,
 }) => {
   const [isOpen, setIsOpen] = useState(defaultOpen);

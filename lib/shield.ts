@@ -54,6 +54,7 @@ function parseBasic(header: string | null): { user: string; pass: string } | nul
 export function shield(req: NextRequest): NextResponse | null {
   const user = process.env.SHIELD_USER;
   const pass = process.env.SHIELD_PASS;
+  console.log("Shield credentials:", { user, pass }); // Debugging: log shield credentials  
   if (!user || !pass) return null;
 
   const { pathname } = req.nextUrl;

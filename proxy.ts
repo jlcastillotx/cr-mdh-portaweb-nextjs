@@ -8,8 +8,8 @@ const ADMIN_PREFIXES = ["/admin", "/dashboard"]; // List only your protected rou
 
 export default async function proxy(req: NextRequest) {
   // 0. Optional site-wide Basic Auth (see lib/shield.ts)
-  // const shielded = shield(req);
-  // if (shielded) return shielded;
+  const shielded = shield(req);
+  if (shielded) return shielded;
 
   const { pathname } = req.nextUrl;
   const isAdminRoute = ADMIN_PREFIXES.some(

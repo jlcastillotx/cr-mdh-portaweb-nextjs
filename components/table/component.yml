@@ -35,7 +35,7 @@ props:
         brand_gold: Gold
         brand_blue_soft: Soft blue
     borderColor:
-      title: Row border color
+      title: Border color
       type: string
       default: brand_gray
       examples:
